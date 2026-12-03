@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype,amsmath,amssymb,amsthm}
+\usepackage{tikz,float}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The Proof of the Distance-Four Bound in Casselgren's List-Coloring Problem for Subcubic Graphs},
+  pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\dist}{dist}
+\setcounter{tocdepth}{2}
+\title{The Proof of the Distance-Four Bound in Casselgren's\\
+List-Coloring Problem for Subcubic Graphs}
+\author{Chengshuo Qiao\textsuperscript{a,1}, Zhijun Lu\textsuperscript{a,1},
+  Qirui Ying\textsuperscript{a,1}\\[0.3em]
+  {\small\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China}}
+\date{}
+\begin{document}
+\maketitle
+\begingroup
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\footnotetext[1]{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}
+\endgroup
+
+\begin{abstract}
+In 2023, Casselgren asked whether his list version of Brooks' theorem extends to maximum
+degree three when vertices with two available colors are at pairwise distance at least four. In
+this paper, we solve this problem. Every \(K_4\)-free subcubic graph admits a proper list coloring
+when each vertex in such a set has a list of size two and every other vertex has a list of size three.
+The main difficulty arises when a vertex with a two-element list is an end of a diamond. For
+each such diamond we find two pairs of colors for its ends, each of which extends to the whole
+diamond. Keeping both choices gives a correspondence-coloring problem on a smaller graph.
+An uncolorable component would have only edges and cycles as blocks. We use the distance
+condition to rule out such a component. An example of Casselgren shows that distance four is
+best possible.
+
+\smallskip
+\noindent\textit{Keywords:} List coloring, subcubic graph, forbidden colors, correspondence coloring
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+\subsection{Preliminaries}
+All graphs are finite and simple. A graph is subcubic if each vertex has degree at most three.
+A list assignment \(L\) specifies a set \(L(v)\) of available colors at each vertex \(v\). An \(L\)-coloring
+chooses a color in \(L(v)\) for each \(v\) so that adjacent vertices receive different colors. We take the
+distance between vertices in different components to be infinite.
+
+\subsection{Background and Main Result}
+How far apart must vertices with short lists be to guarantee a proper list coloring? In 2023,
+Casselgren~\cite{casselgren} answered this question for graphs of maximum degree at least four in a list version
+of Brooks' theorem. He proved that if a connected noncomplete graph has maximum degree
+\(\Delta\ge4\), then lists of size at least \(\Delta\) suffice even when the lists at vertices of a set \(P\) are reduced
+to size two, provided every two distinct vertices of \(P\) are at distance at least four. He asked
+whether the same separation suffices for \(\Delta=3\). At this degree, removing the colors used on
+two neighbors can exhaust a two-element list. In this paper, we resolve the remaining case.
+
+\begin{theorem}\label{thm:main}
+Let \(G\) be a \(K_4\)-free subcubic graph. Suppose that \(\dist_G(p,q)\ge4\) for all distinct
+\(p,q\in P\subseteq V(G)\). If \(|L(p)|\ge2\) for \(p\in P\) and \(|L(v)|\ge3\) for \(v\notin P\), then \(G\) has an \(L\)-coloring.
+\end{theorem}
+
+For a common palette of three colors, Theorem~\ref{thm:main} allows one independently prescribed
+forbidden color at each vertex of \(P\). Its list formulation also allows the colors available at
+different vertices to belong to different palettes. The example in Section~\ref{sec:sharp} shows that the
+distance condition is best possible.
+
+\section{A Sketch of the Proof}
+Call the vertices of \(P\) marked. A natural first step is to color them from their two-element
+lists. Since no vertex is adjacent to two marked vertices, each remaining vertex loses at most
+one available color. A difficulty arises when a marked vertex \(p\) has two adjacent neighbors \(a,b\),
+both adjacent to another vertex \(x\). The four vertices induce a diamond, namely \(K_4\) with the
+edge \(px\) deleted. Its nonadjacent vertices \(p,x\) are its ends. A premature choice at \(p\) can restrict
+the colors that will be available at \(x\).
+
+We keep two choices for the colors of \(p\) and \(x\) until the rest of the graph is colored. Each
+choice extends to \(a,b\), and the choices give different colors at each end. Thus an outside neighbor
+of \(p\) or \(x\) can exclude at most one of the two choices through its edge to that end.
+
+We use a correspondence-coloring instance to retain both choices. Each vertex has a set of
+options, and each edge carries a matching between the option sets of its endpoints. A solution
+chooses one option at each vertex without selecting a matched pair across an edge. Section~\ref{sec:diamonds}
+constructs the instance. After the remaining marked vertices are colored, each option set has
+size at least the degree of its vertex. The degree theorem for correspondence coloring then
+restricts any unsolvable component to a graph whose blocks are edges or cycles. Section~\ref{sec:component} uses
+the distance between marked vertices to rule out precisely those components.
+
+\section{Reducing the Marked Diamonds}\label{sec:diamonds}
+In this section we replace each diamond with a marked end by conditions on the colors at
+its outside neighbors. An \(L\)-coloring from any choice of sublists is also an \(L\)-coloring from the
+original lists. We may therefore take every list on \(P\) to have size two and every other list to have
+size three. Select all diamonds with an end in \(P\). For such a diamond write \(p\) for its marked end,
+\(x\) for its opposite end, and \(a,b\) for its two adjacent middle vertices. Thus \(pa,pb,ab,ax,bx\) are
+edges and \(px\) is not. Each middle vertex already has three neighbors. Since \(a,b,x\) are all within
+distance two of \(p\), the separation of the marked vertices implies that all three are unmarked and
+have lists of size three.
+
+To perform the replacements simultaneously, we determine how two selected diamonds can
+meet. If \(p\) were an end of two diamonds, the two pairs of middle vertices would intersect since
+\(d(p)\le3\). The same pair \(a,b\) determines its opposite end uniquely by the degree bound at \(a\).
+For different pairs \(\{a,b\},\{a,c\}\), the neighbors of \(a\) would be \(p,b,c\). The opposite end of the
+first diamond would have to be \(c\), contrary to \(pc\in E(G)\). Now consider diamonds with distinct
+marked ends. If they shared a vertex within distance one of either marked end, the marked
+ends would be at distance at most three. If only the opposite ends coincided, their common
+vertex would have four distinct middle neighbors. Thus the selected diamonds are disjoint. An
+edge between two selected diamonds can only join their opposite ends: a middle vertex has no
+outside neighbor, and an edge from a marked end would put it within distance three of the
+other marked end. No unselected marked vertex has a neighbor in a selected diamond, for the
+same distance reason. Let \(Q\) be the set of these unselected marked vertices.
+
+\begin{lemma}\label{lem:states}
+Let \(L(p)=\{s_1,s_2\}\). There are distinct \(t_1,t_2\in L(x)\) such that for each \(i\in\{1,2\}\)
+the assignment \(p\mapsto s_i,\ x\mapsto t_i\) extends to an \(L\)-coloring of the diamond.
+\end{lemma}
+
+\begin{proof}
+If the ends receive colors \(s,t\), the remaining task is to choose distinct colors from \(L(a)\setminus
+\{s,t\}\) and \(L(b)\setminus\{s,t\}\). Each set is nonempty. The choice fails exactly when the two sets are
+the same singleton, or equivalently when \(s,t\) are distinct and \(L(a)=L(b)\) is a three-element set
+containing both. In particular, distinct \(t_1,t_2\) can be chosen arbitrarily if \(L(a)\ne L(b)\).
+
+It remains to consider \(S=L(a)=L(b)\). The criterion just proved says that a pair extends
+whenever its entries are equal or at least one entry is outside \(S\). If \(L(x)=S\), use \(t_i=s_i\) for
+every \(s_i\in S\), then assign distinct unused colors of \(S\) to the other indices. If at least two colors
+of \(L(x)\) lie outside \(S\), choose two such colors. In the remaining case there is one color \(d\) in
+\(L(x)\setminus S\), and only one color in \(S\setminus L(x)\). At least one \(s_i\) lies outside this latter singleton. For
+that index take \(t_i=s_i\) when \(s_i\in S\cap L(x)\), and otherwise take any \(t_i\in S\cap L(x)\). Give the
+other index \(d\). The failure criterion proves that both resulting pairs extend.
+\end{proof}
+
+We now translate Lemma~\ref{lem:states} into restrictions on the rest of \(G\). Each end has at most one
+outside neighbor. First suppose that the ends have the same outside neighbor \(w\). A color at \(w\)
+forbids both pairs of Lemma~\ref{lem:states} exactly when it lies in \(\{s_1,t_1\}\cap\{s_2,t_2\}\). If this intersection
+has two elements, then \(t_1=s_2,\ t_2=s_1\). Replace the pairs by \((s_1,s_1),(s_2,s_2)\), which both extend
+by the proof of the lemma. We can now delete the diamond and remove at most one color from
+\(L(w)\), namely the common forbidden color if present. Every retained choice at \(w\) permits the
+diamond to be colored later. The vertex \(w\) is unmarked, lies outside all selected diamonds, and
+has no neighbor in \(Q\), by the distance condition. It loses two incident edges and retains at least
+two colors. Two diamonds cannot share a vertex in this role, since it would have four neighbors.
+
+For each remaining selected diamond, replace its four vertices by a single vertex \(p^*\) whose
+two options are the pairs in Lemma~\ref{lem:states}. Attach each outside edge at \(p^*\), recording the original
+end incident with that edge. Keep the lists of the other vertices as their option sets. Two options
+across an edge are incompatible exactly when the colors they prescribe at its original endpoints
+are equal. At each end of a selected diamond the two options prescribe different colors. Thus
+each incompatibility relation is a matching, including on edges between two replaced diamonds.
+A repeated edge to a single outside vertex was handled in the preceding paragraph. Between
+two diamonds only the opposite ends can be joined, so the reduced graph is simple. It remains
+subcubic and \(K_4\)-free: each \(p^*\) has degree at most two and the remaining vertices induce a
+subgraph of \(G\).
+
+Figure~\ref{fig:replacement} shows the replacement when both ends have distinct outside neighbors.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},vertex/.style={circle,draw,minimum size=5.8mm,inner sep=0pt}]
+\node[vertex] (u) at (0,0) {\(u\)};
+\node[vertex] (p) at (0.9,0) {\(p\)};
+\node[vertex] (a) at (1.8,0.65) {\(a\)};
+\node[vertex] (b) at (1.8,-0.65) {\(b\)};
+\node[vertex] (x) at (2.7,0) {\(x\)};
+\node[vertex] (v) at (3.6,0) {\(v\)};
+\draw (u)--(p)--(a)--(x)--(v) (p)--(b)--(x) (a)--(b);
+\draw[->] (4.16,0)--(5.18,0);
+\node[vertex] (ur) at (5.86,0) {\(u\)};
+\node[vertex] (pr) at (7.36,0) {\(p^*\)};
+\node[vertex] (vr) at (8.86,0) {\(v\)};
+\draw (ur)--(pr)--(vr);
+\node at (7.36,-0.7) {\((s_1,t_1)\) or \((s_2,t_2)\)};
+\end{tikzpicture}
+\caption{The two entries of an option at \(p^*\) give the colors at \(p\) and \(x\), respectively. The edge to \(u\) tests the first entry, and the edge to \(v\) tests the second. Only the edges involved in the replacement are shown.}
+\label{fig:replacement}
+\end{figure}
+
+\section{Ruling Out an Uncolorable Component}\label{sec:component}
+We will apply the degree theorem for correspondence coloring to the graph left after coloring
+\(Q\). Give each \(q\in Q\) a color \(c_q\in L(q)\), delete \(q\), and remove \(c_q\) from the lists at its neighbors.
+The vertices of \(Q\) are pairwise nonadjacent, have no replaced neighbor, and have no common
+neighbor. Thus an ordinary vertex affected by this operation loses at most one color and at
+least one incident edge. Every remaining vertex has at least two options and at least as many
+options as its remaining degree.
+
+Suppose a component \(T\) of the resulting graph has no solution. Write \(L_T(v)\) for the options
+remaining at \(v\). If some vertex \(z\) satisfied \(|L_T(z)|>d_T(z)\), we could color \(T\) as follows. Process
+its vertices in nonincreasing order of their distance from \(z\), breaking ties arbitrarily. When
+\(v\ne z\) is processed, a neighbor of \(v\) closer to \(z\) is still uncolored. The colored neighbors therefore
+forbid at most \(d_T(v)-1\) options. At \(z\) they forbid at most \(d_T(z)<|L_T(z)|\) options. Hence
+every vertex of \(T\) has exactly as many options as its degree, and the minimum degree of \(T\) is
+at least two. By the degree theorem of Bernshteyn, Kostochka and Pron~\cite{bkp}, every block of \(T\)
+is a complete graph or a cycle. Since \(T\) is subcubic and \(K_4\)-free, each block is a single edge or
+a cycle.
+
+An ordinary vertex of degree two in \(T\) has a neighbor in \(Q\) in the original graph. Indeed, it
+has only two options. The only other way it could have lost a color was as the common outside
+neighbor of a deleted diamond, in which case its remaining degree is at most one. Each replaced
+vertex \(p^*\) has degree two, with one edge from each original end of the diamond. Its edge from
+\(p\) goes to an ordinary vertex. That vertex cannot have degree two in \(T\), since a neighbor in \(Q\)
+would then be within distance two of \(p\). Thus the edge from the marked end goes to a vertex
+of degree three in \(T\).
+
+First suppose \(T\) has more than one block. Choose a block \(B\) containing just one cutvertex
+\(w\) of \(T\). Such a block exists because the incidence graph of the blocks and cutvertices of a
+connected graph is a tree and every cutvertex belongs to at least two blocks. Since \(\delta(T)\ge2\),
+the block is a cycle. The cutvertex has degree three and all other vertices of \(B\) have degree two.
+If \(p^*\) lies in \(B\), its edge from \(p\) must therefore go to \(w\). Let \(y\) be the other neighbor of \(w\) on \(B\).
+If \(y\) is ordinary, it has a neighbor \(q\in Q\), giving the path \(p,w,y,q\) in \(G\). If \(y\) is a replaced vertex,
+its own edge to \(w\) comes from its marked end \(r\), giving the path \(p,w,r\). Both contradict the
+separation of \(P\). Thus \(B\) contains no replaced vertex. Its edges retain their original restriction
+that the endpoint colors be different.
+
+If \(B\) has even length, first color \(T-V(B)\) in order of nonincreasing distance from \(B\). Each
+such vertex has an uncolored neighbor closer to \(B\). At most one outside neighbor can remove a
+color at \(w\). All vertices of the cycle now have lists of size at least two. Trim these to two colors.
+If all the lists agree, alternate their two colors around the cycle. Otherwise choose adjacent
+vertices \(u,v\) with different lists and give \(u\) a color outside the list of \(v\). Color the path from \(u\)
+to \(v\) around \(B-uv\) greedily. The last color automatically differs from that of \(u\), completing a
+solution of \(T\).
+
+If \(B\) has odd length, every vertex \(v\) of \(B-w\) has a unique neighbor \(q_v\in Q\). For consecutive
+vertices \(u,v\) on this path, \(q_u\ne q_v\) would give the three-edge path \(q_u,u,v,q_v\) in \(G\). Consequently
+\(q_u=q_v\) along the whole path. A single \(q\in Q\) is therefore adjacent to all \(|V(B)|-1\) vertices.
+As \(d_G(q)\le3\), the odd cycle \(B\) is a triangle. If \(q\) is adjacent to \(w\), these four vertices induce a
+\(K_4\). Otherwise they induce a diamond with marked end \(q\), contrary to \(q\in Q\). This excludes
+the remaining leaf block.
+
+Finally, if \(T\) has just one block, it is a cycle. It contains no replaced vertex because it has
+no vertex of degree three. Consecutive ordinary vertices must again have the same neighbor in
+\(Q\). This neighbor sees the entire cycle, which must be a triangle since the neighbor has degree
+at most three. The resulting \(K_4\) is impossible.
+
+Every reduced component thus has a solution. Reinsert the vertices of \(Q\) with the chosen
+colors. Fill each replaced diamond using its chosen pair of end colors and Lemma~\ref{lem:states}. Every
+deleted diamond can be filled using a pair permitted by its common outside neighbor. The
+result is an \(L\)-coloring of \(G\), proving Theorem~\ref{thm:main}.
+
+\section{Sharpness of the Distance Bound}\label{sec:sharp}
+We finish with Casselgren's example~\cite{casselgren}, which explains why distance three does not suffice
+even when all lists come from a common palette. Take three disjoint triangles \(a_i b_i c_i\) and three
+marked vertices \(p_i\), with indices modulo three. Join \(p_i\) to \(a_i,b_i\) and \(p_{i+1}\) to \(c_i\). The resulting
+graph is cubic and \(K_4\)-free. Any two marked vertices have distinct, disjoint neighborhoods
+and are joined by a path of length three. Assign the list \(\{1,2\}\) to each \(p_i\) and \(\{1,2,3\}\) to
+every triangle vertex. A proper coloring would use all three colors on each triangle. Since \(p_i\) is
+adjacent to \(a_i\) and \(b_i\), it must receive the color of \(c_i\). The edge \(c_i p_{i+1}\) then requires \(p_i\) and \(p_{i+1}\)
+to receive different colors for every \(i\). This would color a triangle with the two colors available
+on the marked vertices.
+
+\section*{Acknowledgement}
+This research was supported in part by the Youth Student Fundamental Research Funds of
+Shandong University.
+
+\section*{Declaration on the Use of Generative AI}
+We used ChatGPT to assist with the exploration of some proof strategies and calculations
+and with auxiliary tasks, including improving the organization and clarity of the manuscript
+and addressing some possible inconsistencies or gaps.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\bibitem{bkp}
+A. Bernshteyn, A. Kostochka and S. Pron,
+On DP-coloring of graphs and multigraphs,
+\emph{Siberian Math. J.} \textbf{58} (2017), 36--47.
+\href{https://arxiv.org/abs/1609.00763}{arXiv:1609.00763}.
+\bibitem{casselgren}
+C. J. Casselgren, Brooks' theorem with forbidden colors,
+\emph{J. Graph Theory} \textbf{105} (2024), 373--385.
+\href{https://doi.org/10.1002/jgt.23039}{doi:10.1002/jgt.23039}.
+\end{thebibliography}
+\end{document}
